@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
+import axios from "../Utils/localApi";
 function Options() {
   const [word, setWord] = useState("default");
   useEffect(() => {

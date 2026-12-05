@@ -4,7 +4,7 @@ import PropTypes from "prop-types";
 import PartyIcon from "../../Images/Party_Icon.png";
 import "./SingleplayerPopup.scss";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
+import axios from "../../Utils/localApi";
 
 function SingleplayerPopup(props) {
   // Temporary feature to refresh the page. Will want a new word generated in future.

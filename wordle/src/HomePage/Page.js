@@ -7,7 +7,7 @@ import HamburgerBlur from "../Components/HamburgerMenu/HamburgerBlur";
 import SingleplayerPopup from "../Components/SingleplayerPopup/SingleplayerPopup";
 import "./HomePage.scss";
 // import { useNavigate } from "react-router-dom";
-import axios from "axios";
+import axios from "../Utils/localApi";
 import gameUtils from "../Utils/gameUtils";
 
 function Page() {

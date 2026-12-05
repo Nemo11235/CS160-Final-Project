@@ -1,6 +1,6 @@
 import React, { Component } from "react";
 import Switch from "react-switch";
-import axios from "axios";
+import axios from "../Utils/localApi";
 
 class Option1 extends Component {
   constructor() {

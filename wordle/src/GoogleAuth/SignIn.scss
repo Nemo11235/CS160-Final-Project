@@ -75,3 +75,21 @@
   margin-left: auto;
   margin-right: auto;
 }
+
+.guest-note {
+  text-align: center;
+  padding: 0 1.5rem;
+  margin-top: 4vh;
+  line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+  .signin-frame {
+    width: 85vw;
+    height: auto;
+    padding-bottom: 4vh;
+  }
+  .signin-button {
+    width: 60vw;
+  }
+}

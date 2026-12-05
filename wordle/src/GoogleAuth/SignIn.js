@@ -1,58 +1,44 @@
-// Import the functions you need from the SDKs you need
 import React from "react";
 import "../App.css";
-import axios from "axios";
+import axios from "../Utils/localApi";
 import { useNavigate } from "react-router-dom";
-import { auth } from "./Firebase";
-import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 import "./SignIn.scss";
 import HeaderLogin from "../Components/Header/HeaderLogin";
-import GoogleLogo from "../Images/GoogleLogo.png";
+import AccountImg from "../Images/account-img.png";
 
-// Google Authentication
+// Web demo: the original build required Google (Firebase) sign-in. The hosted
+// demo lets anyone play right away as a guest; progress stays in this browser.
+export function startGuestSession() {
+  if (!localStorage.getItem("email")) {
+    localStorage.setItem("email", "guest");
+    localStorage.setItem("nameuser", "Guest");
+    localStorage.setItem("profilePic", AccountImg);
+  }
+  const formField = new FormData();
+  formField.append("email", localStorage.getItem("email"));
+  formField.append("action", "add-admin");
+  return axios({ method: "POST", url: "/api/user/create/", data: formField });
+}
+
 function SignIn() {
   const history = useNavigate();
-  const signInWithGoogle = () => {
-    const provider = new GoogleAuthProvider();
-    signInWithPopup(auth, provider)
-      .then((result) => {
-        const email = result.user.email;
-        const profilePic = result.user.photoURL;
-        const name = result.user.displayName;
-        localStorage.setItem("email", email);
-        localStorage.setItem("profilePic", profilePic);
-        localStorage.setItem("nameuser", name);
-        console.log(name);
-        console.log(result);
-        history("/profile");
-        let Admin = async () => {
-          let formField = new FormData();
-          formField.append("email", email);
-          formField.append("action", "add-admin");
-          await axios({
-            method: "POST",
-            url: "/api/user/create/",
-            data: formField,
-          }).then(() => {});
-        };
-        Admin();
-      })
-      .catch((error) => {
-        console.log(error);
-      });
+  const playAsGuest = () => {
+    startGuestSession().then(() => history("/profile"));
   };
 
   return (
     <div>
       <HeaderLogin></HeaderLogin>
       <div className="signin-frame">
-        <h1 className="login">Login</h1>
-        <div className="google">
-          <img src={GoogleLogo} className="google-img" />
-        </div>
+        <h1 className="login">Ken U Guess</h1>
+        <p className="guest-note">
+          A Wordle-style word game with a head-to-head race mode.
+          <br />
+          No sign-in needed: your stats and custom words stay in this browser.
+        </p>
         <div className="signin">
-          <button className="signin-button" onClick={signInWithGoogle}>
-            Continue With Google
+          <button className="signin-button" onClick={playAsGuest}>
+            Play now
           </button>
         </div>
       </div>
