@@ -1,0 +1,24 @@
+{
+  // Lives at the repo root so Cloudflare Workers Builds works with default
+  // settings (root directory "/", deploy command "npx wrangler deploy").
+  // `build.command` builds the React app in wordle/ before every deploy.
+  "$schema": "wordle/node_modules/wrangler/config-schema.json",
+  "name": "ken-u-guess",
+  "main": "wordle/worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "build": {
+    "command": "cd wordle && npm ci --no-audit --no-fund && npm run build",
+    "watch_dir": "wordle/src"
+  },
+  "assets": {
+    "directory": "./wordle/build",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "ROOMS", "class_name": "GameRoom" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["GameRoom"] }],
+  "observability": { "enabled": true }
+}

@@ -18,20 +18,16 @@ The hosted demo runs entirely on Cloudflare's free tier, as one Worker:
 ### Run it locally
 
 ```bash
-cd wordle
-npm install
-npm run build
-npx wrangler dev        # http://localhost:8787 (game + race rooms)
+npx wrangler dev        # from the repo root: builds wordle/, serves http://localhost:8787
 ```
 
 ### Deploy
 
 ```bash
-cd wordle
-npm run deploy          # react-scripts build && wrangler deploy
+npx wrangler deploy     # from the repo root
 ```
 
-Or connect the repo in Cloudflare Workers Builds with root directory `wordle`, build command `npm run build`, deploy command `npx wrangler deploy`.
+`wrangler.jsonc` lives at the repo root and its `build.command` builds the React app in `wordle/`, so Cloudflare Workers Builds works with default settings (root directory `/`, deploy command `npx wrangler deploy`, no build command).
 
 The Django app (`api/`, `mynotes/`) and the Socket.io server (`wordle/server/`) are kept for reference; the web demo does not use them.
 

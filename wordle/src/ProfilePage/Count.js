@@ -10,7 +10,6 @@ function Count() {
     Count();
   });
   const [won, setWon] = useState(0);
-  const [lost, setLost] = useState(0);
   const [played, setPlayed] = useState(0);
   const [winpercent, setWinpercent] = useState(0);
   let Win = async () => {
@@ -51,7 +50,6 @@ function Count() {
     }).then((response) => {
       let temp = response.data;
       setWon(temp.win);
-      setLost(temp.loose);
       const total = parseInt(temp.win) + parseInt(temp.loose);
       setPlayed(total);
       setWinpercent(total > 0 ? ((parseInt(temp.win) * 100) / total).toFixed(0) : 0);
