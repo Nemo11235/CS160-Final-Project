@@ -1,4 +1,44 @@
-# CS160-Final-Project
+# Ken U Guess (CS160 Final Project)
+
+A Wordle-style word game with a real-time head-to-head race mode, built by a team of 6 for SJSU CS160.
+
+## Play online
+
+**Live demo:** _link added after the first Cloudflare deploy_
+
+The hosted demo runs entirely on Cloudflare's free tier, as one Worker:
+
+| Original (2022) | Web demo |
+| --- | --- |
+| Google sign-in via Firebase | "Play now" as a guest, no account |
+| Django REST API + SQLite for words, stats, saved games, custom word lists | Same endpoints served in the browser by `wordle/src/Utils/localApi.js`, stored in `localStorage` |
+| Node + Socket.io server for race rooms | Cloudflare Durable Object per room (`wordle/worker/index.js`), same event names over a WebSocket (`wordle/src/Utils/roomSocket.js`) |
+| Each racer got their own random word | Both racers in a room guess the same word |
+
+### Run it locally
+
+```bash
+cd wordle
+npm install
+npm run build
+npx wrangler dev        # http://localhost:8787 (game + race rooms)
+```
+
+### Deploy
+
+```bash
+cd wordle
+npm run deploy          # react-scripts build && wrangler deploy
+```
+
+Or connect the repo in Cloudflare Workers Builds with root directory `wordle`, build command `npm run build`, deploy command `npx wrangler deploy`.
+
+The Django app (`api/`, `mynotes/`) and the Socket.io server (`wordle/server/`) are kept for reference; the web demo does not use them.
+
+---
+
+## Original project write-up
+
 This is the repository for cs160 final project of group 5
 
 ## Login Page

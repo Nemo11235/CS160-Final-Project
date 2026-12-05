@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+import axios from "../Utils/localApi";
 import "./UserProfilePage.scss";
 
 // Get the current time when user loose or win
@@ -52,8 +52,9 @@ function Count() {
       let temp = response.data;
       setWon(temp.win);
       setLost(temp.loose);
-      setPlayed(parseInt(won) + parseInt(lost));
-      setWinpercent((parseInt(won)*100/(parseInt(won) + parseInt(lost))).toFixed(0))
+      const total = parseInt(temp.win) + parseInt(temp.loose);
+      setPlayed(total);
+      setWinpercent(total > 0 ? ((parseInt(temp.win) * 100) / total).toFixed(0) : 0);
     });
   };
   return (

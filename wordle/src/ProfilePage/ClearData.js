@@ -1,5 +1,5 @@
 import React from "react";
-import axios from "axios";
+import axios from "../Utils/localApi";
 import "./UserProfilePage.scss";
 
 

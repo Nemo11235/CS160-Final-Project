@@ -2,7 +2,7 @@ import React from "react";
 import "./Keyboard.scss";
 import PropTypes from "prop-types";
 import gameUtils from "../../Utils/gameUtils";
-import axios from "axios";
+import axios from "../../Utils/localApi";
 
 function Keyboard({
   input,
@@ -78,6 +78,7 @@ function Keyboard({
   };
 
   const sendGameData = () => {
+    if (!socket) return; // single player: nothing to sync
     const gameData = {
       room: room,
       row: row,

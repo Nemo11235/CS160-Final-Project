@@ -6,11 +6,18 @@ import HamburgerMenu from "../Components/HamburgerMenu/HamburgerMenu";
 import HamburgerBlur from "../Components/HamburgerMenu/HamburgerBlur";
 import SingleplayerPopup from "../Components/SingleplayerPopup/SingleplayerPopup";
 import "./HomePage.scss";
-import axios from "axios";
+import axios, { randomWord } from "../Utils/localApi";
 import gameUtils from "../Utils/gameUtils";
 
 function HomePage() {
   let word = localStorage.getItem("keywordss");
+  if (!word || word.length !== 5) {
+    // Opened /home directly with no game in progress: start a fresh one.
+    word = randomWord();
+    localStorage.setItem("keywordss", word);
+    ["aa", "bb", "cc", "dd", "ee"].forEach((k) => localStorage.setItem(k, ""));
+    localStorage.setItem("keyboardHistory", "NONE");
+  }
   const [input, setInput] = useState("");
   let aaaaa = [""];
   const [showWinPopUp, setShowWinPopUp] = useState(false);

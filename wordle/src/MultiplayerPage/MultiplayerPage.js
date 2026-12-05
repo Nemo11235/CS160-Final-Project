@@ -1,4 +1,3 @@
-import io from "socket.io-client";
 import React, { useState, useEffect } from "react";
 import "./MultiplayerPage.scss";
 import Header from "../Components/Header/Header";
@@ -8,8 +7,9 @@ import multiplayerUtils from "../Utils/multiplayerUtils";
 import WaitingScreen from "./WaitingScreen";
 import CopyToClipboard from "react-copy-to-clipboard";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
+import socket from "../Utils/roomSocket";
 
-const socket = io.connect("http://localhost:3001");
+
 
 function MultiplayerPage() {
   const [username, setUsername] = useState("");
@@ -44,7 +44,7 @@ function MultiplayerPage() {
       if (data) {
         setShowGame(data);
       } else {
-        alert("Fail to join the room because this room is already full!");
+        alert("Could not join this room. It may already be full; try another room ID.");
       }
     });
   }, [socket]);

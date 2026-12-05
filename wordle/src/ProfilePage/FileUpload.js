@@ -1,5 +1,5 @@
 import React, { Component } from "react";
-import axios from "axios";
+import axios from "../Utils/localApi";
 import "./UserProfilePage.scss";
 import ClearData from "./ClearData";
 

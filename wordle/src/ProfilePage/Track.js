@@ -1,6 +1,6 @@
 import React from "react";
 import "../App.css";
-import axios from "axios";
+import axios from "../Utils/localApi";
 import { useNavigate } from "react-router-dom";
 import "./UserProfilePage.scss";
 import Option from "../WordOption/Options";

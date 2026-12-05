@@ -1,21 +1,15 @@
-// Import the functions you need from the SDKs you need
 import { useNavigate } from "react-router-dom";
 import React from "react";
-import { auth } from "./Firebase";
 import "../ProfilePage/UserProfilePage.scss";
 
-// Sign out page
+// Guest profile card. "Reset" wipes this browser's stats and saved game.
 function SignOut() {
   const history = useNavigate();
   let photoURL = localStorage.getItem("profilePic");
-  console.log(photoURL);
   let nameUser = localStorage.getItem("nameuser");
-  const signOutGoogle = () => {
-    auth.signOut().then((result) => {
-      console.log(result);
-      localStorage.clear();
-      history("/");
-    });
+  const resetGuest = () => {
+    localStorage.clear();
+    history("/");
   };
 
   return (
@@ -27,8 +21,8 @@ function SignOut() {
         <img src={photoURL} className="account-img" />
       </div>
       <div className="signout">
-        <button className="sign-out" onClick={signOutGoogle}>
-          Sign Out
+        <button className="sign-out" onClick={resetGuest}>
+          Reset
         </button>
       </div>
     </div>
